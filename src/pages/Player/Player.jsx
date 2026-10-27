@@ -7,6 +7,7 @@ import ProgressBar from './ProgressBar';
 import { Play, Pause, SkipBack, SkipForward, Heart } from '../../ui/icons';
 import { useTransitionNavigate } from '../../ui/navigation';
 import Twinkle from '../../ui/Twinkle';
+import MathText from '../../ui/MathText';
 import { playerLines } from '../../data/about';
 import { initialPlayerState, playerReducer, randomBetween, STEPS } from './playerState';
 
@@ -64,7 +65,9 @@ export default function Player() {
             <DropCapHeading level={1} text="Julien Guinot" caps={['zighead', 'saint']} accentWord={0} className="heading text-[1.75rem]" />
             <span className="meta text-ink/70 shrink-0">{String(state.index + 1).padStart(2, '0')}/{String(state.count).padStart(2, '0')}</span>
           </div>
-          <p className="meta mt-2 min-h-[3em] text-ink/70" aria-live="polite">{playerLines[state.index]}</p>
+          <div className="mt-2 min-h-[3em]" aria-live="polite">
+            <MathText key={state.index} lines={[playerLines[state.index]]} className="meta text-ink/70" />
+          </div>
           <ProgressBar progress={state.progress} total={total} />
           <div className="mt-5 flex items-center justify-between">
             <button type="button" aria-label="Previous line" className={round} onClick={() => dispatch({ type: 'prev' })} disabled={state.index === 0}>

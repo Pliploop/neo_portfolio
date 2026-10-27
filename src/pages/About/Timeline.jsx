@@ -7,6 +7,12 @@ import { ArrowUpRight } from '../../ui/icons';
 import DitherField from '../../fx/DitherField';
 import AsciiField from '../../fx/AsciiField';
 import { logoFor } from '../../data/logos';
+import MathText from '../../ui/MathText';
+
+const dateLines = (dates) => {
+  const [from, to] = dates.split(' - ');
+  return to ? [`${from} -`, to] : [from];
+};
 
 const TABS = [
   { id: 'education', label: 'Education', items: educationData },
@@ -42,7 +48,7 @@ function Row({ item }) {
       summary={(
         <div className="grid grid-cols-[4rem_1fr] sm:grid-cols-[4rem_10rem_1fr] gap-x-4 gap-y-1 sm:gap-x-5 items-center">
           <OrgLogo logo={item.logo} />
-          <span className="meta text-ink/70 col-start-2 sm:col-start-auto row-start-2 sm:row-start-auto">{item.dates}</span>
+          <MathText as="span" lines={dateLines(item.dates)} intro={false} className="block meta text-ink/70 col-start-2 sm:col-start-auto row-start-2 sm:row-start-auto" />
           <span>
             <span className="font-medium text-[16px] tracking-[-0.01em]">{item.title}</span>{' '}
             <span className="text-ink/70">{item.company.replace(/^@/, '')}</span>
@@ -51,12 +57,12 @@ function Row({ item }) {
       )}
     >
       <ul className="sm:ml-[15.5rem] space-y-2 max-w-[62ch] list-disc pl-5 marker:text-accent text-[15px] text-ink/80">
-        {item.description.map((d) => <li key={d.slice(0, 32)}>{d}</li>)}
+        {item.description.map((d, i) => <li key={`${i}:${d.slice(0, 24)}`}>{d}</li>)}
       </ul>
       {item.links?.length ? (
         <div className="sm:ml-[15.5rem] mt-3 flex flex-wrap gap-4">
           {item.links.map((href, i) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="meta link inline-flex items-center gap-1">
+            <a key={`${i}:${href}`} href={href} target="_blank" rel="noopener noreferrer" className="meta link inline-flex items-center gap-1">
               {item.linktexts?.[i] ?? 'link'} <ArrowUpRight width={12} height={12} />
             </a>
           ))}

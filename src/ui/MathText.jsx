@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useCssColors } from '../hooks/useCssColors';
 import { useMotion } from '../hooks/useMotion';
 import { leftLines } from './mathLayout';
+import { useInView } from '../hooks/useInView';
 
 // mathglyph (pinned 0.7.1): monospace text whose letters swap to math glyphs under the pointer.
 // Used sparingly, on text that is already monospace, plain at rest.
@@ -27,15 +28,20 @@ export function withMotionAllowed(fn) {
   }
 }
 
-export default function MathText({ lines, as: Tag = 'p', maxSize = 12, className = '' }) {
+export default function MathText({ lines, as: Tag = 'p', maxSize = 12, intro = true, className = '' }) {
   const ref = useRef(null);
   const fxRef = useRef(null);
   const [ink, accent] = useCssColors(['--ink', '--accent']);
   const { paused, calm } = useMotion();
   const text = lines.join('\n');
+  // Mount lazily: only once the text has been on screen, and never unmount after scrolling away.
+  const inView = useInView(ref);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => { if (inView) setSeen(true); }, [inView]);
 
   const options = () => ({
     lines,
+    intro,
     layout: leftLines,
     rest: 'plain',
     motion: paused ? 'still' : 'hover',
@@ -55,6 +61,7 @@ export default function MathText({ lines, as: Tag = 'p', maxSize = 12, className
   });
 
   useEffect(() => {
+    if (!seen) return undefined;
     let alive = true;
     import('mathglyph')
       .then(({ mount }) => {
@@ -69,7 +76,7 @@ export default function MathText({ lines, as: Tag = 'p', maxSize = 12, className
     };
     // Mount once per text; colour and motion changes go through update() below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text]);
+  }, [text, seen]);
 
   useEffect(() => {
     fxRef.current?.update(options());

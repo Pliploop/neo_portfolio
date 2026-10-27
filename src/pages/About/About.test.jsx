@@ -44,3 +44,12 @@ test('every education and experience row shows a dithered logo', async () => {
   expect(screen.getAllByTestId('org-logo')).toHaveLength(experienceData.length);
   screen.getAllByTestId('org-logo').forEach((el) => expect(el.querySelector('canvas')).toHaveAttribute('aria-hidden', 'true'));
 });
+
+test('timeline renders without duplicate React keys in either tab', async () => {
+  const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+  renderAbout();
+  await userEvent.click(screen.getByRole('tab', { name: 'Experience' }));
+  const keyWarnings = errors.mock.calls.filter(([msg]) => String(msg).includes('same key'));
+  errors.mockRestore();
+  expect(keyWarnings).toEqual([]);
+});

@@ -37,3 +37,22 @@ test('reduced motion means calm (slower), not frozen: the library sees motion al
   expect(seen).toBe(false);
   expect(window.matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true);
 });
+
+test('small labels can skip the intro decode', async () => {
+  render(<MathText lines={['ISMIR 2025']} intro={false} />);
+  await flush();
+  expect(mount.mock.calls[0][1]).toMatchObject({ intro: false });
+});
+
+test('waits until it scrolls into view before loading and mounting', async () => {
+  const OriginalIO = globalThis.IntersectionObserver;
+  let fire;
+  globalThis.IntersectionObserver = class { constructor(cb) { fire = cb; } observe() {} unobserve() {} disconnect() {} };
+  render(<MathText lines={['below the fold']} />);
+  await flush();
+  expect(mount).not.toHaveBeenCalled();
+  await act(async () => { fire([{ isIntersecting: true }]); });
+  await flush();
+  expect(mount).toHaveBeenCalledTimes(1);
+  globalThis.IntersectionObserver = OriginalIO;
+});

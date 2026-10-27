@@ -2,6 +2,7 @@ import React from 'react';
 import TLink from './TLink';
 import ThemeToggle from './ThemeToggle';
 import MotionToggle from './MotionToggle';
+import MathText from './MathText';
 import { routes } from '../routes';
 
 const items = routes.filter((r) => r.label);
@@ -11,7 +12,7 @@ export default function Nav() {
     <header className="fixed top-0 inset-x-0 z-50 bg-paper/95">
       <nav aria-label="Main" className="mx-auto max-w-6xl h-14 px-5 sm:px-8 flex items-center gap-3 sm:gap-4">
         <TLink to="/" className="meta mr-auto whitespace-nowrap hover:text-accent-ink transition-colors">
-          <span className="hidden sm:inline">Julien Guinot</span>
+          <MathText as="span" lines={['Julien Guinot']} intro={false} className="hidden sm:inline-block w-[7.5rem] align-middle" />
           <span className="sm:hidden">JG</span>
         </TLink>
         <ul className="flex items-center gap-4 sm:gap-7 pl-2">

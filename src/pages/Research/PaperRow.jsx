@@ -3,6 +3,7 @@ import Expandable from '../../ui/Expandable';
 import Authors from './Authors';
 import { Badges, PaperLinks } from './PaperCard';
 import { Awards, Tags } from './Award';
+import MathText from '../../ui/MathText';
 
 export default function PaperRow({ paper }) {
   return (
@@ -12,7 +13,7 @@ export default function PaperRow({ paper }) {
           <div className="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[4rem_1fr_9rem] gap-x-4 items-baseline">
             <span className="meta text-ink/70">{paper.year}</span>
             <span className="text-[16px] leading-snug tracking-[-0.01em]">{paper.title}<Tags paper={paper} className="ml-2.5 align-[2px]" /><Awards paper={paper} className="ml-1.5 align-[2px]" /></span>
-            <span className="meta text-ink/70 hidden sm:block text-right">{paper.venue}</span>
+            <MathText as="span" lines={[paper.venue]} intro={false} className="meta text-ink/70 hidden sm:block mt-1" />
           </div>
         )}
       >

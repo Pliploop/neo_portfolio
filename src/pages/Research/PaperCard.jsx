@@ -3,11 +3,12 @@ import AsciiField from '../../fx/AsciiField';
 import Authors from './Authors';
 import { ArrowUpRight } from '../../ui/icons';
 import { Awards, Tags } from './Award';
+import MathText from '../../ui/MathText';
 
 export function Badges({ paper }) {
   return (
     <p className="meta flex flex-wrap gap-x-3">
-      <span className="text-ink/70">{paper.venue}</span>
+      <MathText as="span" lines={[paper.venue]} intro={false} className="inline-block w-[6.5rem] text-ink/70" />
     </p>
   );
 }
