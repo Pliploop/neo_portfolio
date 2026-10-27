@@ -4,6 +4,7 @@ import TLink from './TLink';
 import { ArrowUpRight } from './icons';
 import { Squiggle } from './Doodle';
 import Twinkle from './Twinkle';
+import MathText from './MathText';
 import { site } from '../data/site';
 
 export default function Footer() {
@@ -30,8 +31,8 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-        <div className="border-t rule py-5 meta text-ink/70 flex justify-between">
-          <span>© {new Date().getFullYear()} {site.name}</span>
+        <div className="border-t rule py-5 meta text-ink/70 flex justify-between gap-6">
+          <MathText as="span" lines={[`© ${new Date().getFullYear()} ${site.name}`]} maxSize={12} className="flex-1 max-w-[16rem]" />
           <span>{site.city}</span>
         </div>
       </div>

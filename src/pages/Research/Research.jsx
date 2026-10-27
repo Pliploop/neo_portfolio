@@ -11,6 +11,10 @@ import { projects } from '../../data/projects';
 import { ArrowUpRight } from '../../ui/icons';
 import { Asterisk } from '../../ui/Doodle';
 import Twinkle from '../../ui/Twinkle';
+import MathText from '../../ui/MathText';
+
+const TOPICS_PER_LINE = 3;
+const topicLines = (topics) => Array.from({ length: Math.ceil(topics.length / TOPICS_PER_LINE) }, (_, i) => topics.slice(i * TOPICS_PER_LINE, (i + 1) * TOPICS_PER_LINE).join('  ·  '));
 import { papers } from '../../data/papers';
 import { filterPapers, featuredPapers } from '../../data/paperUtils';
 import { research } from '../../data/about';
@@ -38,7 +42,7 @@ export default function Research() {
             <Twinkle size="md" className="mt-2" />
           </div>
           <p className="mt-10 max-w-[46ch] text-[1.2rem] leading-snug tracking-[-0.015em] text-ink/80">{research.intro}</p>
-          <p className="meta mt-6 text-ink/70 max-w-[70ch]">{research.topics.join('  ·  ')}</p>
+          <MathText as="div" lines={topicLines(research.topics)} maxSize={12} className="meta mt-6 text-ink/70 max-w-[34rem]" />
         </div>
       </section>
 
