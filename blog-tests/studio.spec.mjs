@@ -62,3 +62,69 @@ test('drop SVG XML and video into the editor and render a fenced diagram', async
   await page.keyboard.press('Control+s');
   await expect(page.getByText('Draft saved')).toBeVisible();
 });
+
+test('clipboard GIFs, pane modes and reversible picture settings', async ({ page }) => {
+  const button = name => page.getByRole('button', { name, exact: true });
+  const source = page.locator('.cm-content');
+  const image = page.locator('.blog-copy img').first();
+  await page.goto('/blog/?admin=1');
+  await button('+ New post').click();
+  await page.getByLabel('Title', { exact: true }).fill('Moving pictures');
+  await button('Write').click();
+  await expect(page.locator('.studio-preview')).toBeHidden();
+  await source.click();
+  await page.keyboard.insertText('Intro\n');
+  await source.evaluate(el => {
+    const files = new DataTransfer();
+    const gif = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='), c => c.charCodeAt(0));
+    files.items.add(new File([gif], 'loop.gif', { type: 'image/gif' }));
+    files.items.add(new File([gif], 'clipboard', { type: 'image/png' }));
+    el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: files, bubbles: true, cancelable: true }));
+  });
+  await expect(source).toContainText('.png');
+  await button('Preview').click();
+  await expect(source).toBeHidden();
+  await expect(image).toHaveAttribute('src', /^data:image\/gif/);
+  await image.click();
+  await page.getByLabel('Crop').selectOption('3');
+  for (const name of ['Corners', 'Zoom', 'Shadow']) await page.getByLabel(name).press('ArrowRight');
+  await button('Apply').click();
+  await expect(image.locator('..')).toHaveCSS('border-radius', '1px');
+  await expect(image.locator('..')).toHaveCSS('aspect-ratio', '16 / 9');
+  await expect(image.locator('..')).not.toHaveCSS('box-shadow', 'none');
+  await button('Split').click();
+  await expect(source).toContainText('<!--picture');
+  await expect(source).toContainText('Intro');
+  await expect(page.locator('.blog-copy img').last().locator('..')).toHaveCSS('border-radius', '0px');
+  await image.click();
+  await button('Reset').click();
+  await button('Apply').click();
+  await expect(source).not.toContainText('<!--picture');
+  await image.click();
+  await page.getByLabel('Corners').press('End');
+  await button('Apply').click();
+  await button('Publish').click();
+  await expect(page.getByRole('status')).toHaveText('Published');
+  await page.goto('/blog/');
+  await page.getByText('Moving pictures').click();
+  await expect(image.locator('..')).toHaveCSS('border-radius', '64px');
+  await expect(page.locator('.blog-copy button')).toHaveCount(0);
+});
+
+test('pasting a GIF URL on a blank line embeds it without changing existing links', async ({ page }) => {
+  await page.route('https://example.org/**', route => route.abort());
+  await page.goto('/blog/?admin=1');
+  await page.getByText('+ New post').click();
+  const source = page.locator('.cm-content');
+  await source.click();
+  await source.evaluate(el => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('text/plain', 'https://example.org/loop.gif?width=200');
+    el.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+  });
+  await expect(page.locator('.blog-copy img')).toHaveAttribute('src', 'https://example.org/loop.gif?width=200');
+  for (const selector of ['.cm-scroller', '.studio-preview']) {
+    const thumb = await page.locator(selector).evaluate(el => getComputedStyle(el, '::-webkit-scrollbar-thumb').backgroundImage);
+    expect(thumb).toContain('repeating-conic-gradient');
+  }
+});

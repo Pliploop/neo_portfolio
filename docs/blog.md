@@ -24,7 +24,11 @@ For a connected development session run `npm start -- --port 3000 --strictPort` 
 
 Use Blog → Admin → New post. Select text before using the toolbar to wrap it. Save draft with the button or Cmd/Ctrl+S before navigating away. Open a published post to revise it, change comma-separated tags or toggle its star. Use Update live post to replace the public version. Publication dates stay fixed. The two most recently published starred posts get cards above the full yearly archive.
 
-Drop files onto the Markdown pane or use Attach files. Edit the text in brackets for accessible descriptions. Direct links like `![Excerpt](https://example.org/clip.wav)` also work. Audio and video playback depends on browser codec support. Use SVG images or fenced svg/xml blocks containing SVG for diagrams. Other XML formats are attachments or code samples. Raw HTML is disabled. The thumbnail is separate from the article body.
+Use Write, Split or Preview to switch layouts without closing the post. Paste screenshots or image files into Markdown, drop files onto the pane, or use Attach files. Some apps turn copied GIFs into PNGs. To keep animation, attach the original GIF file or paste its direct URL on a blank line.
+
+Click an image in Preview to adjust its crop, focal point, zoom, width, corners and shadow. Apply writes a small picture comment next to that image in Markdown. Reset and Apply remove the comment. The original file stays unchanged. Cropping only changes what readers see, so remove sensitive content from the file before uploading.
+
+Edit the text in brackets for accessible descriptions. Direct links like `![Excerpt](https://example.org/clip.wav)` also work. Audio and video playback depends on browser codec support. Use SVG images or fenced svg/xml blocks containing SVG for diagrams. Other XML formats are attachments or code samples. Raw HTML is disabled. The thumbnail is separate from the article body.
 
 Uploads are subject to the project's file size limit. Signed media links last 24 hours. Removing a reference leaves the file in the private bucket. Review unused files in Storage before deleting them.
 

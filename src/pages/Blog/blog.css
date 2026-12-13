@@ -26,3 +26,59 @@
 .blog-copy :is(td,th) { padding: .3em .7em; border: 1px solid rgb(var(--ink) / .2); }
 .blog-tool { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 50%; }
 .blog-tool:is(:hover,:focus-visible) { color: rgb(var(--accent-ink)); background: rgb(var(--accent) / .09); }
+
+.blog-picture {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 1em auto;
+}
+.blog-picture > img { display: block; margin: 0; }
+.blog-picture.editable > span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgb(var(--paper));
+  color: rgb(var(--accent-ink));
+  opacity: 0;
+}
+.blog-picture.editable:is(:hover,:focus-visible) > span { opacity: 1; }
+.picture-dialog { width: min(32rem, 94vw); max-height: 92svh; margin: auto; }
+.picture-dialog::backdrop { background: rgb(10 15 34 / .58); }
+.picture-dialog input { min-width: 0; width: 100%; accent-color: rgb(var(--accent)); }
+.picture-stage {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  height: 32svh;
+  overflow: auto;
+  background: radial-gradient(rgb(var(--ink) / .17) .7px, transparent .9px) 0 0 / 4px 4px;
+}
+.picture-stage .blog-picture { margin: 0; }
+/* Native scrolling keeps wheel, touch, keyboard and thumb dragging intact. */
+:is(html:has(.blog), .blog .cm-scroller, .blog .studio-preview, .picture-dialog, .picture-stage, .blog pre, .blog table) {
+  --grain: repeating-conic-gradient(rgb(var(--paper) / .62) 0 25%, transparent 0 50%);
+  scrollbar-gutter: stable;
+}
+@supports not selector(::-webkit-scrollbar) {
+  :is(html:has(.blog), .blog .cm-scroller, .blog .studio-preview, .picture-dialog, .picture-stage, .blog pre, .blog table) {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--accent)) rgb(var(--ink) / .08);
+  }
+}
+:is(html:has(.blog), .blog *)::-webkit-scrollbar { width: 12px; height: 12px; }
+:is(html:has(.blog), .blog *)::-webkit-scrollbar-track {
+  background: radial-gradient(rgb(var(--ink) / .28) .8px, transparent 1px) center / 4px 4px;
+}
+:is(html:has(.blog), .blog *)::-webkit-scrollbar-thumb {
+  border: 1px solid rgb(var(--paper));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16'%3E%3Cpath fill='white' d='M5 0Q5 8 10 8Q5 8 5 16Q5 8 0 8Q5 8 5 0'/%3E%3C/svg%3E") center no-repeat,
+    var(--grain) 0 0 / 4px 4px, rgb(var(--accent));
+  min-height: 30px;
+}
+:is(html:has(.blog), .blog *)::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--ink)); }
+:is(html:has(.blog), .blog *)::-webkit-scrollbar-corner { background: transparent; }

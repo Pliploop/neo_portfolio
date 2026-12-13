@@ -1,9 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import gfm from 'remark-gfm';
 import { mediaUrl } from './store';
 
-export function Media({ src = '', alt, cover, children }) {
+import { decodePicture, pictureStyle, picturePlugin } from './picture';
+
+const EditPicture = createContext(null);
+
+export function Media({ src = '', alt, cover, children, title, position }) {
+  const edit = useContext(EditPicture);
   const [resolved, setResolved] = useState(null);
   useEffect(() => {
     let active = true;
@@ -20,11 +25,22 @@ export function Media({ src = '', alt, cover, children }) {
     return <audio controls preload="metadata" src={resolved} aria-label={alt} />;
   if (!cover && /\.(mp4|mov|webm|m4v|ogv)([?#]|$)/i.test(src))
     return <video controls playsInline preload="metadata" src={resolved} aria-label={alt} />;
-  return <img className={cover ? 'w-full aspect-video object-cover' : ''} src={resolved} alt={alt} />;
+  if (cover) return <img className="w-full aspect-video object-cover" src={resolved} alt={alt} />;
+  const settings = decodePicture(position?.value);
+  const style = pictureStyle(settings);
+  const image = <img src={resolved} alt={alt} title={title} style={style.image} />;
+  if (!edit || !position) return <span className="blog-picture" style={style.frame}>{image}</span>;
+  return <button className="blog-picture editable" style={style.frame} aria-label={'Edit image ' + alt}
+    title="Edit image" onClick={event => {
+      event.preventDefault();
+      edit({ ...position, url: resolved, alt, settings });
+    }}>{image}<span className="meta">Edit image</span></button>;
 }
 
 const components = {
-  img: ({ src, alt }) => <Media src={src} alt={alt} />,
+  img: ({ src, alt, title, ...props }) => <Media src={src} alt={alt} title={title} position={{
+    from: props['data-from'], to: props['data-to'], value: props['data-picture'],
+  }} />,
   a: ({ href, children }) => href?.startsWith('media/')
     ? <Media src={href}>{children}</Media> : <a href={href}>{children}</a>,
   pre: ({ children }) => {
@@ -36,8 +52,10 @@ const components = {
   },
 };
 
-export default function Markdown({ body }) {
+export default function Markdown({ body, editPicture }) {
   return <div className="blog-copy">
-    <ReactMarkdown remarkPlugins={[gfm]} components={components} skipHtml>{body}</ReactMarkdown>
+    <EditPicture.Provider value={editPicture}>
+      <ReactMarkdown remarkPlugins={[gfm, picturePlugin]} components={components} skipHtml>{body}</ReactMarkdown>
+    </EditPicture.Provider>
   </div>;
 }
