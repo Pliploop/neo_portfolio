@@ -5,6 +5,7 @@ export const routes = [
   { path: '/about', label: 'About', load: () => import('./pages/About/About.jsx') },
   { path: '/academia', label: 'Research', load: () => import('./pages/Research/Research.jsx') },
   { path: '/music', label: 'Music', load: () => import('./pages/Music/Music.jsx') },
+  { path: '/blog/', label: 'Blog', load: () => import('./pages/Blog/Blog.jsx') },
 ];
 
 export function makePreloader(table) {

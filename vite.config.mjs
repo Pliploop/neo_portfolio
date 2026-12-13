@@ -1,8 +1,16 @@
+import { mkdirSync, copyFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'blog-pages-entry',
+    apply: 'build',
+    writeBundle({ dir }) {
+      mkdirSync(dir + '/blog', { recursive: true });
+      copyFileSync(dir + '/index.html', dir + '/blog/index.html');
+    },
+  }],
   envPrefix: ['VITE_', 'REACT_APP_'],
   server: { port: 3000 },
   build: { outDir: 'build', target: 'es2020' },

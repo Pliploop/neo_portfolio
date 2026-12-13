@@ -10,17 +10,17 @@ const items = routes.filter((r) => r.label);
 export default function Nav() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-paper/95">
-      <nav aria-label="Main" className="mx-auto max-w-6xl h-14 px-5 sm:px-8 flex items-center gap-3 sm:gap-4">
+      <nav aria-label="Main" className="mx-auto max-w-6xl h-14 px-2 sm:px-8 flex items-center gap-1 sm:gap-4">
         <TLink to="/" className="meta mr-auto whitespace-nowrap hover:text-accent-ink transition-colors">
           <MathText as="span" lines={['Julien Guinot']} intro={false} className="hidden sm:inline-block w-[7.5rem] align-middle" />
           <span className="sm:hidden">JG</span>
         </TLink>
-        <ul className="flex items-center gap-4 sm:gap-7 pl-2">
+        <ul className="flex items-center gap-3 sm:gap-7 sm:pl-2">
           {items.map((item) => (
             <li key={item.path}>
               <TLink
                 to={item.path}
-                className={({ active }) => `relative text-[14px] tracking-[-0.01em] transition-colors ${
+                className={({ active }) => `relative text-[12px] sm:text-[14px] tracking-[-0.01em] transition-colors ${
                   active ? 'text-ink' : 'text-ink/70 hover:text-ink'
                 }`}
               >
@@ -34,7 +34,7 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-0.5 sm:gap-1.5">
           <MotionToggle />
           <ThemeToggle />
         </div>

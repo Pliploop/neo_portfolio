@@ -8,7 +8,7 @@ const HASH_RETRY_MS = 50;
 const HASH_RETRIES = 60;
 
 export default function Layout({ children }) {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const bare = pathname === '/';
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export default function Layout({ children }) {
       if (el || tries >= HASH_RETRIES) clearInterval(id);
     }, HASH_RETRY_MS);
     return () => clearInterval(id);
-  }, [pathname, hash]);
+  }, [pathname, search, hash]);
 
   return (
     <>
