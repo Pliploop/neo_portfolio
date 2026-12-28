@@ -10,10 +10,18 @@ export default function PaperRow({ paper }) {
     <li>
       <Expandable
         summary={(
-          <div className="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[4rem_1fr_9rem] gap-x-4 items-baseline">
-            <span className="meta text-ink/70">{paper.year}</span>
-            <span className="text-[16px] leading-snug tracking-[-0.01em]">{paper.title}<Tags paper={paper} className="ml-2.5 align-[2px]" /><Awards paper={paper} className="ml-1.5 align-[2px]" /></span>
-            <MathText as="span" lines={[paper.venue]} intro={false} className="meta text-ink/70 hidden sm:block mt-1" />
+          <div className="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[4rem_1fr_8.5rem] gap-x-4 items-baseline">
+            <span className="meta text-ink/70 tabular-nums">{paper.year}</span>
+            <span className="min-w-0">
+              <span className="block text-[15px] sm:text-[16px] leading-snug tracking-[-0.01em]">{paper.title}</span>
+              {(paper.presentationType || paper.isJournal || paper.awards?.length) ? (
+                <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                  <Tags paper={paper} />
+                  <Awards paper={paper} />
+                </span>
+              ) : null}
+            </span>
+            <MathText as="span" lines={[paper.venue]} intro={false} className="meta text-ink/70 hidden sm:block text-right" />
           </div>
         )}
       >

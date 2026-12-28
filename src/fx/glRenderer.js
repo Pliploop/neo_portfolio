@@ -41,22 +41,28 @@ void main() {
   }
   float v = 0.0;
   if (u_mode == 0) {
+    // Subtle organic liquid drift so the metaball cloud breathes like ink rather than rigid discs.
+    vec2 warp = vec2(
+      sin(suv.y * 5.2 + u_time * 0.55) * 0.018,
+      cos(suv.x * 5.2 - u_time * 0.45) * 0.018
+    );
+    vec2 wuv = suv + warp;
     for (int i = 0; i < ${MAX_BLOBS}; i++) {
       if (i >= u_count) break;
       vec4 b = u_blobs[i];
-      vec2 d = vec2((suv.x - b.x) * u_aspect, suv.y - b.y);
+      vec2 d = vec2((wuv.x - b.x) * u_aspect, wuv.y - b.y);
       v += exp(-dot(d, d) / (b.z * b.z));
     }
-    v = min(v, 1.0) * u_gain * hole;
-    float fd = 1.0 - smoothstep(0.18, 0.5, distance(suv, vec2(0.5)));
+    v = smoothstep(0.02, 1.08, v) * u_gain * hole;
+    float fd = 1.0 - smoothstep(0.14, 0.5, distance(suv, vec2(0.5)));
     v *= mix(1.0, fd, u_fade);
   } else {
     vec3 c = texture2D(u_image, suv * u_imgScale + u_imgOffset).rgb;
     v = 1.0 - dot(c, vec3(0.299, 0.587, 0.114));
-    v = clamp(((v - 0.5) * u_contrast + 0.5) * hole + u_wave * sin(uv.y * 9.0 - u_time * 1.3 + uv.x * 3.0), 0.0, 1.0);
+    v = clamp(((v - 0.5) * u_contrast + 0.5) * hole + u_wave * sin(uv.y * 8.0 - u_time * 1.1 + uv.x * 2.5), 0.0, 1.0);
   }
   float n = fract(sin(dot(gl_FragCoord.xy + u_step * 17.0, vec2(12.9898, 78.233))) * 43758.5453);
-  v += (n - 0.5) * u_noise * step(0.02, v);
+  v += (n - 0.5) * u_noise * step(0.03, v);
   float th = texture2D(u_bayer, gl_FragCoord.xy / 8.0).r;
   gl_FragColor = v > th ? vec4(u_fg, 1.0) : vec4(u_bg, u_bgAlpha);
 }`;

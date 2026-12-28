@@ -18,7 +18,7 @@ const CPU_SLOW_FRAMES = 3;
 const CPU_START_DELAY_MS = 1200; // keep CPU animation out of the page-load window
 
 export default function DitherField({
-  seed = 1, blobs = 5, cell = 2, gain = 0.85, fade = false, speed = 1, noise = 0.12, fg = '--accent', bg = '--paper',
+  seed = 1, blobs = 5, cell = 1.5, gain = 0.85, fade = false, speed = 1, noise = 0.045, fg = '--accent', bg = '--paper',
   image = null, contrast = 1, wave = WAVE_AMP, transparent = false, fps = 24, active = true, className = '',
 }) {
   const ref = useRef(null);

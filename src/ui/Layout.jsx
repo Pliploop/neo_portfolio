@@ -10,6 +10,7 @@ const HASH_RETRIES = 60;
 export default function Layout({ children }) {
   const { pathname, search, hash } = useLocation();
   const bare = pathname === '/';
+  const post = new URLSearchParams(search).get('post');
 
   useEffect(() => {
     if (!hash) {
@@ -25,7 +26,7 @@ export default function Layout({ children }) {
       if (el || tries >= HASH_RETRIES) clearInterval(id);
     }, HASH_RETRY_MS);
     return () => clearInterval(id);
-  }, [pathname, search, hash]);
+  }, [pathname, post, hash]);
 
   return (
     <>
@@ -34,7 +35,7 @@ export default function Layout({ children }) {
       </a>
       <Grain />
       {bare ? null : <Nav />}
-      <main id="main" className={bare ? '' : 'pt-32 sm:pt-44'}>{children}</main>
+      <main id="main" className={bare ? '' : 'pt-24 sm:pt-28'}>{children}</main>
       {bare ? null : <Footer />}
     </>
   );

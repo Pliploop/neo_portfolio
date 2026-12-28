@@ -25,10 +25,16 @@ test('theme survives reload', async ({ page }) => {
   expect(after).toBe(!before);
 });
 
-test('publication filter', async ({ page }) => {
+test('publication filter keeps scroll position', async ({ page }) => {
   await page.goto('/academia');
-  await page.getByRole('group', { name: 'Filter publications' }).getByRole('button', { name: 'Journal', exact: true }).click();
+  const btn = page.getByRole('group', { name: 'Filter publications' }).getByRole('button', { name: 'Journal', exact: true });
+  await btn.scrollIntoViewIfNeeded();
+  const yBefore = await page.evaluate(() => window.scrollY);
+  expect(yBefore).toBeGreaterThan(200);
+  await btn.click();
   await expect(page.getByRole('list', { name: 'Publications' })).toContainText('TASLP');
+  const yAfter = await page.evaluate(() => window.scrollY);
+  expect(yAfter).toBeGreaterThan(200);
 });
 
 test('contact validation messages', async ({ page }) => {

@@ -49,21 +49,20 @@ export default function Player() {
       <article aria-label="Intro player" className="w-full max-w-[340px] border rule rounded-[28px] bg-paper p-2.5">
         <div className="relative aspect-square rounded-[20px] overflow-hidden">
           <div className={`absolute inset-0 transition-opacity duration-1000 ${started ? 'opacity-0' : 'opacity-100'}`}>
-            <DitherField seed={7} fg="--accent" cell={2} gain={0.8} speed={1.8} active={!started} />
+            <DitherField seed={7} fg="--accent" cell={1.5} gain={0.85} noise={0.04} speed={1.6} active={!started} />
             <div className="absolute inset-0">
-              <AsciiField seed={7} blobs={5} fontSize={8} color="--paper" alpha={0.85} fps={14} gain={0.7} speed={1.8} active={!started} />
+              <AsciiField seed={7} blobs={5} fontSize={8} ramp="  .·:-+×*" jitter={0.14} color="--paper" alpha={0.78} fps={14} gain={0.7} speed={1.6} active={!started} />
             </div>
           </div>
           <div className={`absolute inset-0 transition-opacity duration-1000 ${started ? 'opacity-100' : 'opacity-0'}`}>
-            <AsciiField seed={7} blobs={5} fontSize={7} alpha={0.85} fps={18} active={started} />
+            <AsciiField seed={7} blobs={5} fontSize={7} ramp="  .·:-+×*" jitter={0.14} alpha={0.82} fps={18} active={started} />
           </div>
           <Twinkle size="md" className="absolute top-3 right-3" />
-          <Twinkle className="absolute bottom-4 left-4" />
         </div>
         <div className="px-3 pt-5 pb-3">
           <div className="flex items-baseline justify-between gap-3">
             <DropCapHeading level={1} text="Julien Guinot" caps={['zighead', 'saint']} accentWord={0} className="heading text-[1.75rem]" />
-            <span className="meta text-ink/70 shrink-0">{String(state.index + 1).padStart(2, '0')}/{String(state.count).padStart(2, '0')}</span>
+            <span className="meta text-ink/70 shrink-0 tabular-nums">{state.index + 1}/{state.count}</span>
           </div>
           <div className="mt-2 min-h-[3em]" aria-live="polite">
             <MathText key={state.index} lines={[playerLines[state.index]]} className="meta text-ink/70" />

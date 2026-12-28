@@ -22,7 +22,7 @@ export default function Fonkey() {
             <button type="button" aria-label="Previous video" className={round} onClick={() => setActive((i) => (i - 1 + n) % n)}><ChevronLeft width={15} height={15} /></button>
             <button type="button" aria-label="Next video" className={round} onClick={() => setActive((i) => (i + 1) % n)}><ChevronRight width={15} height={15} /></button>
             <p className="meta ml-2 text-ink/80">
-              <span className="text-ink/70">{String(active + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}</span>{' '}
+              <span className="text-ink/70 tabular-nums">{active + 1}/{n}</span>{' '}
               {track.title} <span className="text-ink/70">({track.original} cover)</span>
             </p>
           </div>

@@ -5,29 +5,16 @@
 }
 
 ::view-transition-new(root) {
-  animation: dither-in 360ms linear both;
-  -webkit-mask-size: 32px 32px; mask-size: 32px 32px;
+  animation: dither-in 300ms linear both;
+  -webkit-mask-size: 16px 16px; mask-size: 16px 16px;
   -webkit-mask-repeat: repeat; mask-repeat: repeat;
 }
 
 @keyframes dither-in {
   0%   { -webkit-mask-image: var(--dither-1); mask-image: var(--dither-1); }
-  25%  { -webkit-mask-image: var(--dither-2); mask-image: var(--dither-2); }
-  50%  { -webkit-mask-image: var(--dither-3); mask-image: var(--dither-3); }
-  75%  { -webkit-mask-image: var(--dither-4); mask-image: var(--dither-4); }
+  20%  { -webkit-mask-image: var(--dither-2); mask-image: var(--dither-2); }
+  40%  { -webkit-mask-image: var(--dither-3); mask-image: var(--dither-3); }
+  60%  { -webkit-mask-image: var(--dither-4); mask-image: var(--dither-4); }
+  80%  { -webkit-mask-image: var(--dither-5); mask-image: var(--dither-5); }
   100% { -webkit-mask-image: none; mask-image: none; }
 }
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.marquee { animation: marquee 60s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee { animation-duration: 150s; }
-}
-
-.motion-paused .marquee { animation-play-state: paused; }

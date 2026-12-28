@@ -6,7 +6,7 @@ export function ditherMaskBits(level, n = 8) {
   return bits;
 }
 
-export function installDitherMasks(levels = [0.2, 0.4, 0.6, 0.8], cell = 4) {
+export function installDitherMasks(levels = [0.15, 0.32, 0.5, 0.68, 0.85], cell = 2) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 8 * cell;
   const ctx = canvas.getContext('2d');

@@ -29,14 +29,14 @@
   .dropcap { font-weight: 400; letter-spacing: 0; font-size: 1.08em; line-height: 0; }
 
   /* Hairline rules. */
-  .rule { border-color: rgb(var(--ink) / 0.14); }
+  .rule { border-color: rgb(var(--ink) / 0.11); }
 
-  /* Links: quiet at rest, a hand-drawn wavy vermilion underline on hover. */
+  /* Links: quiet at rest, a hand-drawn wavy accent underline on hover. */
   .link {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-decoration-color: rgb(var(--ink) / 0.3);
-    text-underline-offset: 0.25em;
+    text-decoration-color: rgb(var(--ink) / 0.25);
+    text-underline-offset: 0.28em;
     transition: color 160ms ease, text-decoration-color 160ms ease;
   }
   .link:hover {
@@ -45,27 +45,29 @@
     text-decoration-color: rgb(var(--accent));
   }
 
-  /* Pill controls with a 1px outline. */
+  /* Pill controls with a refined 1px hairline outline. */
   .pill {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    height: 2.5rem; padding: 0 1.15rem; border-radius: 9999px;
-    border: 1px solid rgb(var(--ink) / 0.8);
-    font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
-    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    height: 2.35rem; padding: 0 1.1rem; border-radius: 9999px;
+    border: 1px solid rgb(var(--ink) / 0.28);
+    font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease;
   }
-  .pill:hover { background: rgb(var(--ink)); color: rgb(var(--paper)); }
-  .pill-solid { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+  .pill:hover { background: rgb(var(--ink)); border-color: rgb(var(--ink)); color: rgb(var(--paper)); }
+  .pill:active { transform: scale(0.98); }
+  .pill-solid { background: rgb(var(--ink)); border-color: rgb(var(--ink)); color: rgb(var(--paper)); }
   .pill-solid:hover { background: rgb(var(--accent-ink)); border-color: rgb(var(--accent-ink)); color: rgb(var(--paper)); }
-  .pill-sm { height: 2rem; padding: 0 0.85rem; font-size: 12px; }
-  .pill[aria-pressed='true'], .pill[aria-selected='true'] { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+  .pill-sm { height: 1.9rem; padding: 0 0.85rem; font-size: 12px; }
+  .pill[aria-pressed='true'], .pill[aria-selected='true'] { background: rgb(var(--ink)); border-color: rgb(var(--ink)); color: rgb(var(--paper)); }
 
   /* Round icon buttons. */
   .dot-btn {
     display: grid; place-items: center; border-radius: 9999px;
-    border: 1px solid rgb(var(--ink) / 0.2);
-    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    border: 1px solid rgb(var(--ink) / 0.16);
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 120ms ease;
   }
-  .dot-btn:hover:not(:disabled) { border-color: rgb(var(--ink)); }
+  .dot-btn:hover:not(:disabled) { border-color: rgb(var(--ink) / 0.65); background: rgb(var(--ink) / 0.04); }
+  .dot-btn:active:not(:disabled) { transform: scale(0.95); }
   .dot-btn:disabled { opacity: 0.35; }
 }
 

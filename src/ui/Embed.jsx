@@ -16,7 +16,7 @@ export default function Embed({
         ) : (
           <button type="button" onClick={() => setLoaded(true)} className="absolute inset-0 w-full h-full group" aria-label={`${label} ${title}`}>
             <span className="absolute inset-0 opacity-70 group-hover:opacity-100 transition-opacity duration-500">
-              <DitherField seed={seed} fg="--ink" cell={2} gain={0.7} fade fps={12} />
+              <DitherField seed={seed} fg="--ink" cell={1.5} gain={0.7} noise={0.035} fade fps={12} />
             </span>
             <span className="relative pill bg-paper group-hover:bg-ink group-hover:text-paper">
               <Play width={12} height={12} /> {label}

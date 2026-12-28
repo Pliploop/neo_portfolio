@@ -8,7 +8,7 @@ import MathText from '../../ui/MathText';
 export function Badges({ paper }) {
   return (
     <p className="meta flex flex-wrap gap-x-3">
-      <MathText as="span" lines={[paper.venue]} intro={false} className="inline-block w-[6.5rem] text-ink/70" />
+      <MathText as="span" lines={[paper.venue]} intro={false} className="inline-block text-ink/70" />
     </p>
   );
 }
@@ -34,24 +34,24 @@ export default function PaperCard({ paper, seed }) {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
-      <div aria-hidden="true" className={`absolute right-0 top-6 w-32 h-16 pointer-events-none transition-opacity duration-700 ${hover ? 'opacity-100' : 'opacity-0'}`}>
-        <AsciiField seed={seed} fontSize={8} color="--accent" alpha={0.8} fps={15} active={hover} />
+      <div aria-hidden="true" className={`absolute right-0 top-6 w-32 h-16 pointer-events-none transition-opacity duration-500 ${hover ? 'opacity-100' : 'opacity-0'}`}>
+        <AsciiField seed={seed} fontSize={8} ramp="  .·:-+×*" jitter={0.14} color="--accent" alpha={0.65} fps={15} active={hover} />
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <Badges paper={paper} />
         <Tags paper={paper} />
         <Awards paper={paper} />
       </div>
-      <h3 className="heading text-[1.45rem] sm:text-[1.6rem] max-w-[24ch]">{paper.title}</h3>
+      <h3 className="heading text-[1.4rem] sm:text-[1.5rem]">{paper.title}</h3>
       <Authors authors={paper.authors} />
-      <p className="text-[15px] text-ink/80 max-w-[52ch]">{paper.summary}</p>
+      <p className="text-[15px] leading-relaxed text-ink/80">{paper.summary}</p>
       <div className="relative flex flex-wrap items-center gap-5 mt-auto pt-2">
         <PaperLinks paper={paper} />
         <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className="meta link">
-          abstract {open ? '−' : '+'}
+          {open ? 'Hide abstract' : 'Show abstract'}
         </button>
       </div>
-      <div id={id} hidden={!open} className="text-[14px] leading-relaxed text-ink/75 max-w-[62ch]">{paper.abstract}</div>
+      <div id={id} hidden={!open} className="text-[14px] leading-relaxed text-ink/75">{paper.abstract}</div>
     </article>
   );
 }

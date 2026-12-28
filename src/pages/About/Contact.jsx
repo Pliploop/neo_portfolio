@@ -66,22 +66,22 @@ export default function Contact() {
           <button type="button" className="meta link mt-5" onClick={() => setStatus({ kind: 'idle', message: '' })}>send another</button>
         </Frame>
       ) : (
-        <form noValidate onSubmit={onSubmit} className="max-w-2xl grid gap-8">
-          <div className="grid sm:grid-cols-2 gap-8">
-            <Field id="name" label="name (optional)" error={errors.name}>
+        <form noValidate onSubmit={onSubmit} className="max-w-2xl grid gap-7">
+          <div className="grid sm:grid-cols-2 gap-7">
+            <Field id="name" label="Name (optional)" error={errors.name}>
               <input id="name" name="name" autoComplete="name" className={input} value={values.name} onChange={set('name')} {...aria('name')} />
             </Field>
-            <Field id="email" label="email" error={errors.email}>
+            <Field id="email" label="Email" error={errors.email}>
               <input id="email" name="email" type="email" autoComplete="email" className={input} value={values.email} onChange={set('email')} {...aria('email')} />
             </Field>
           </div>
-          <Field id="message" label="message" error={errors.message}>
-            <textarea id="message" name="message" rows={6} className={`${input} resize-y`} value={values.message} onChange={set('message')} {...aria('message')} />
+          <Field id="message" label="Message" error={errors.message}>
+            <textarea id="message" name="message" rows={5} className={`${input} resize-y`} value={values.message} onChange={set('message')} {...aria('message')} />
           </Field>
           {status.kind === 'error' ? <p role="alert" className="meta text-accent-ink">{status.message}</p> : null}
           <div>
             <button type="submit" disabled={status.kind === 'sending'} className="pill pill-solid disabled:opacity-60">
-              {status.kind === 'sending' ? 'Sending…' : 'Send'} <ArrowUpRight width={14} height={14} />
+              {status.kind === 'sending' ? 'Sending…' : 'Send message'} <ArrowUpRight width={14} height={14} />
             </button>
           </div>
         </form>
